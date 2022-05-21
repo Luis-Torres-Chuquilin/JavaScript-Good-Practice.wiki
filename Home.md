@@ -1,19 +1,23 @@
 <!-- @format -->
 
-The Stargazers are members of the _Intergalactic Alliance_ paving the way for peace and benevolence among all species. They are known for their enthusiasm for science, for their love of fun, and their dedication to education.
+This is a wiki part of a series of Good Practices in JavaScript behind the name of Project's Driving Behaviour.  
+
+The project's Driving Behaviour aims to define the Developer's behavior, avoiding the fact that each Developer has his own way of code and leaving his footprint on the Project. In the end, we have a Project that is difficult to identify, fix and make complex their evolution with new features, 'cause it turns on in a Frankenstein. In this time where every 6 months there is one developer leaving the company and another getting in, we need to write the Guide Lines that will allow our Project to manage the behavior that will stand the test of time in our project. 
+
 
 # Style Guide
 
-Is a coding agreemnt betwwen developers who are working in a code base project (repo, etc.).
+
+Is a coding agreement between developers who are working on a codebase project (repo, etc.).
 
 How to build
-How to orgnize
+How to organize
 
 Some best practices can be taken as universal practices.
 
-Manager, project leaders should take the decicion of which aproaach to take becasue each one come with a trade-off.
+Manager and project leaders should take the decision of which approach to take because each one come with a trade-off.
 
-For example Javascript come with and abroad aproach of how to write function.
+For example, Javascript comes with an abroad approach to how to write functions.
 
 ```js
 function order(x, y) {
