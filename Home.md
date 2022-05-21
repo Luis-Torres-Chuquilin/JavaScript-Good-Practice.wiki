@@ -45,12 +45,12 @@ let order = (x, y) => x > y;
 
 A Style guide based on best practices does:
 
-- Keeps your coding rather tan needing to break you flow
-- Ensure the code you write interacts with th rest of the code base in a practicular way
+- Keeps your coding rather than needing to break your flow
+- Ensure the code you write interacts with the rest of the codebase in a particular way
 
-For example: Defining a function using const , protect, enseure that your function can not be redifined.
+For example: Define a function using const, protect, and ensure that your function can not be redefined.
 
-It is important to understand while you keeping writing your style guide, there is not right answers, each one has a trade-off, it will dependes of the specific team, architecture or goal.
+It is important to understand while you keep writing your style guide, that there are no right answers, each one has a trade-off, and it will depend on the specific team, architecture, or goal.
 
 You will fin a explained guide for JavaScript in the Airbnb JavaScript Style Guide, and it's
 <a href="https://github.com/airbnb/javascript/"> public </a> as same as the <a href=""> Google Style Guide </a>
@@ -63,22 +63,22 @@ console.log("Take me to your leader");
 
 # Transpiler
 
-Use transpiler is a utilitie, allow developers to use the latest new features in code without worried if it works or their performance in old browser version that doesnt suport the lates features. It
+Using a transpiler is a utility, that allows developers to use the latest new features in code without worrying if it works or their performance in the old browser version that doesn't support the latest features. It
 
 # Polyfill
 
-Is a library you can include in your code at deployment, 'cause the Transpiler can not rebuild some code for older brownsers. What Polyfill does is add the functionalityto older browser. Promises and fecth are examples features that need backward compatibility
+It is a library you can include in your code at deployment because the Transpiler can not rebuild some code for older browsers. What Polyfill does is add the functionality to the older browsers. Promises and fetch are examples of features that need backward compatibility
 
 # ESlint
 
-It a utility that allows to write code to flags deviations from selected best practices. It use to crrect issues before testing and deploying.
+It is a utility that allows writing code to flag deviations from selected best practices. It uses to correct issues before testing and deploying.
 
-You have to configure Esling, good news it support rules written using JavaScript iteslef as well YAML or JSON.
+You have to configure Esling, good news is it supports rules written using JavaScript itself as well as YAML or JSON.
 
-We going write a file .eslintrc.js to use:
-It containts a module with a couple keys, one is the env key 'which especified the enviroment we are using', We are using es6 sintax.
+We going to write a file .eslintrc.js to use:
+It contains a module with a couple of keys, one is the env key 'which specified the environment we are using', We are using es6 syntax.
 
-The other key is rules and it has a object literal has his value, ad I can add rules name and values using dobule coded strings, you can find the expecification in the <a href=""> ESling documentation </a>.
+The other key is rules and it has an object literal has his value, ad I can add rules names and values using double coded strings, you can find the specification in the <a href=""> ESling documentation </a>.
 
 To start using .eslintrc, you can install it globally or locally in your project
 
@@ -101,4 +101,4 @@ module.export = {
 };
 ```
 
-You can rad the offical getting started <a href="https://eslint.org/docs/user-guide/getting-started"> here </a>.
+You can read the offical getting started <a href="https://eslint.org/docs/user-guide/getting-started"> here </a>.
