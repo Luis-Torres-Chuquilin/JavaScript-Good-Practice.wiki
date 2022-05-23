@@ -419,4 +419,430 @@ Use const for naming modules, this could sound very obvious but is good to know 
 
 ## Default Export Modules
 
-It's a good practice 'cause allow to only export one thing per module (function, class, object), making it more clear for the developers
+It's a good practice 'cause allow to only export one thing per module (function, class, object), making it more clear for the developers, and the module is focused just in one functionality.
+
+The next will flag if there is not a const variable to declare a module.
+
+```js
+rules: {
+  "prefer-const": "error",
+}
+```
+
+Use export default
+
+```js
+export default distanceTo;
+```
+
+## Module Name - Modle File Name - Export Tipe by name
+
+Use the follow to name the file modules, using the same as the export default
+
+- camelCase: functions and variables
+- PascaCase: constructors and classes
+
+# Objects
+
+## Objects destructuring
+
+```js
+rules: {
+ 'prefer-destructuring': [
+      'error',
+      { 'array': true, 'object': true },
+      { enforceForRenamedProperties: true }
+    ],
+}
+```
+
+It will flag variables in the next:
+
+```js
+const template = (session) => {
+  const session_title = session.session_title;
+  const session_day = session.session_day;
+  const session_start = session.session_start;
+  const session_end = session.session_end;
+  const session_presenter = session.session_presenter;
+  const session_summary = session.session_summary;
+  return `<div class='session'>
+      <p class='title'>${session_title}</p>
+      <p><span class='label'>Time: </span>${session_day} ${session_start} - ${session_end}</p>
+      <p><span class='label'>Presenter: </span>${session_presenter}</p>
+      <p>${session_summary}</p>
+    </div>`;
+};
+```
+
+The correct form:
+
+```js
+const template = ({
+  session_title: title,
+  session_presenter: presenter,
+  session_day: day,
+  session_start: start,
+  session_end: end,
+  session_summary: summary,
+}) =>
+  `<div class='session'>
+      <p class='title'>${title}</p>
+      <p><span class='label'>Time: </span>${day} ${start} - ${end}</p>
+      <p><span class='label'>Presenter: </span>${presenter}</p>
+      <p>${summary}</p>
+    </div>`;
+```
+
+## Array destructuring
+
+```js
+const distanceTo = ([lat1, lon1, lat2, lon2, unit]) => {
+  // const lat1 = values[0];
+  // const lon1 = values[1];
+  // const lat2 = values[2];
+  // const lon2 = values[3];
+  // const unit = values[4];
+  //const [lat1, lon1, lat2, lon2, unit] = values;
+  const rlat1 = (Math.PI * lat1) / 180;
+  const rlat2 = (Math.PI * lat2) / 180;
+  const theta = lon1 - lon2;
+  const rtheta = (Math.PI * theta) / 180;
+  let dist = Math.sin(rlat1);
+};
+```
+
+```js
+rules: {
+ 'prefer-destructuring': [
+      'error',
+      { 'array': true, 'object': true },
+      { enforceForRenamedProperties: true }
+    ],
+}
+```
+
+# More Rules
+
+## Avoid == and != ; use === , !==
+
+This comparison approximate comparisons between values that may be are diffreent data types.
+
+```js
+rules: {
+ 'eqeqeq': 'error',
+}
+```
+
+## Avoid using ++ or -- unitary increment
+
+It looks minimalist, but its better if we use in a way that explicit explain what it is doing.
+
+```js
+//  number++
+//  number --
+
+let number = 5;
+number += 1;
+number -= 1;
+```
+
+```js
+rules: {
+ 'no-plusplus': 'error',
+}
+```
+
+## Declarin Variables
+
+We use let to variables that will be reasigned and const for values that maintain inmutable
+
+```js
+rules: {
+ 'no-var': 'error',
+ 'prefer-const': 'error'
+}
+```
+
+## Use individual statements to create variables
+
+```js
+// will be flag
+let value1, value2, value3;
+
+// correct way
+
+let value1;
+let value2;
+let value3;
+```
+
+```js
+rules: {
+ 'one-var': ['error','never'],
+}
+
+```
+
+## Name variables
+
+See the next example using camelCase:
+
+```js
+const a = ["apple", "banana", "guava", "kiwi", "mango", "pear", "pineapple"];
+
+const fruits = [
+  "apple",
+  "banana",
+  "guava",
+  "kiwi",
+  "mango",
+  "pear",
+  "pineapple",
+];
+const b = ["beet", "carrot", "parsnip", "potato", "sunchoke", "turnip", "yam"];
+
+const veggies = [
+  "beet",
+  "carrot",
+  "parsnip",
+  "potato",
+  "sunchoke",
+  "turnip",
+  "yam",
+];
+
+const x = 1.29;
+const inventoryRatio = 1.29;
+
+const y = 1.33;
+const previousYearRatio = 1.33;
+```
+
+```js
+rules: {
+ 'camelcase': 'error',
+}
+```
+
+## Standardize acronym case
+
+COGS: cost of goods sold
+YTD: year to date
+NOP: net operating profit
+
+```js
+const cogs = 12.7;
+const YtdSales = 15.3;
+const NOP = YtdSales - cogs;
+
+// Correct
+const COGS = 12.7;
+const YTDSales = 15.3;
+const NOP = YTDSales - COGS;
+```
+
+## Removed unused variables
+
+Have variables that are not used can be confused
+
+```js
+rules: {
+ 'no-unused-vars': 'error',
+}
+```
+
+## Not assign values in Chain
+
+```js
+let subTotal;
+let shipping;
+let netTotal;
+subTotal = shipping = netTotal = 0;
+
+// correct
+subTotal = 0;
+shipping = 0;
+netTotal = 0;
+```
+
+```js
+rules: {
+  'no-multi-assign': 'error',
+}
+
+```
+
+## Create arrays and objects using literals
+
+Not use constructor as new Array or new Object ...
+
+```js
+// use
+
+const days = ["Sunday", "Monday", "Tuesday"];
+const appointments = {};
+```
+
+```js
+rules: {
+  'no-array-constructor': 'error',
+  'no-new-object': 'error',
+}
+```
+
+## Use quote in keys ( property names) when it is needed
+
+The first key does not need quotes, the others yes because use -
+
+```js
+const sessions = {
+  plenary: "The latest buzz in beekeeping",
+  "morning-beginner": "Hive management 101",
+  "morning-expert": "Advances in mite control",
+};
+```
+
+```js
+rules: {
+  'quote-props': ['error','always'],
+}
+
+```
+
+## Use type cast strings with the string wrapper
+
+Use the follow method. String(value) , not new String(value) or value.toString()
+
+```js
+const formData = [55, undefined];
+
+formData.forEach((el) => {
+  console.log(`\n${el}:`);
+  console.table({
+    // 'new String()': {
+    //   result: `${new String(el)}`,
+    //   'data type': `${typeof new String(el)}`,
+    // },
+    // toString: {
+    //   result: `${el.toString()}`,
+    //   'data type': `${typeof el.toString()}`,
+    // },
+    "String()": {
+      result: `${String(el)}`,
+      "data type": `${typeof String(el)}`,
+    },
+  });
+});
+```
+
+The same for numbers
+
+```js
+const formData = ["55", true, undefined];
+
+formData.forEach((el) => {
+  console.log(`\n${el}:`);
+  console.table({
+    // 'new Number()': {
+    //   result: `${new Number(el)}`,
+    //   'data type': `${typeof new Number(el)}`,
+    // },
+    "Number()": {
+      result: `${Number(el)}`,
+      "data type": `${typeof Number(el)}`,
+    },
+  });
+});
+```
+
+```js
+rules: {
+   'no-new-wrappers': 'error',
+}
+
+```
+
+The same for booleans
+
+```js
+const formData = ["flower", 0, undefined];
+
+formData.forEach((el) => {
+  console.log(`\n${el}:`);
+  console.table({
+    // 'new Boolean()': {
+    //   result: `${new Boolean(el)}`,
+    //   'data type': `${typeof new Boolean(el)}`,
+    // },
+    // 'Boolean()': {
+    //   result: `${Boolean(el)}`,
+    //   'data type': `${typeof Boolean(el)}`,
+    // },
+    "!!": {
+      result: `${!!el}`,
+      "data type": `${typeof !!el}`,
+    },
+  });
+});
+```
+
+## Use compare appropriately for the data type
+
+No much information in the comparison
+
+```js
+const data = {
+  warning: true,
+  warningText: "Solar flare may disrupt communications",
+  notes: "",
+  alert: 2,
+};
+
+if (data.warning) {
+  console.log(data.warningText);
+}
+if (data.notes) {
+  console.log(data.notes);
+}
+if (data.alert) {
+  if (data.alert === 1) {
+    console.log("Winter storm");
+  } else if (data.alert === 2) {
+    console.log("High wind");
+  } else if (data.alert === 3) {
+    console.log("Hurricane");
+  } else if (data.alert === 4) {
+    console.log("Heat advisory");
+  }
+}
+```
+
+A better use, more descriptive
+
+```js
+const data = {
+  warning: true,
+  warningText: "Solar flare may disrupt communications",
+  notes: "",
+  alert: 2,
+};
+
+if (data.warning) {
+  console.log(data.warningText);
+}
+if (data.notes !== "") {
+  console.log(data.notes);
+}
+if (data.alert > 0) {
+  if (data.alert === 1) {
+    console.log("Winter storm");
+  } else if (data.alert === 2) {
+    console.log("High wind");
+  } else if (data.alert === 3) {
+    console.log("Hurricane");
+  } else if (data.alert === 4) {
+    console.log("Heat advisory");
+  }
+}
+```
